@@ -1,0 +1,17 @@
+#Kafka configuration
+
+#Provides Kafka publisher configuration for the Order Service
+spring:
+  cloud:
+    function:
+      definition: orderEventSupplier; paymentEventConsumer #Function names in the OrderPublisherConfig class and PaymentConsumerConfig class
+    bindings:
+        orderSupplier-out-0:  #Kafka topic name/method name to produce the message to
+            destination: order-event
+        paymentEventConsumer-in-0: #Kafka topic name/method name to consume the message from
+            destination: payment-event
+
+
+
+
+

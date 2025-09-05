@@ -1,0 +1,11 @@
+spring:
+  cloud:
+    stream:
+      function:
+        definition: paymentProcessor #Function name in the PaymentConsumerConfig class
+        bindings:
+          paymentProcessor-in-0: #Kafka topic name to consume the message from
+            destination: order-event
+          paymentProcessor-out-0: #Kafka topic name to produce the message to
+            destination: payment-event
+
